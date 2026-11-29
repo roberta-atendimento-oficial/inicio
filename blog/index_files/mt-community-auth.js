@@ -1,9 +1,0 @@
-(function(){'use strict';var TOKEN_KEY='mt_community_token';var COOKIE_NAME='mt_has_community_account';var IFRAME_TIMEOUT=5000;function setCookie(){document.cookie=COOKIE_NAME+'=1; path=/; max-age=31536000; SameSite=Lax; Secure'}
-function hasCookie(){return document.cookie.indexOf(COOKIE_NAME+'=1')!==-1}
-function getToken(){return localStorage.getItem(TOKEN_KEY)}
-function setToken(token){localStorage.setItem(TOKEN_KEY,token)}
-function removeToken(){localStorage.removeItem(TOKEN_KEY)}
-function doSilentAuth(communityUrl,apiUrl,callback){var origin=window.location.origin;var iframe=document.createElement('iframe');iframe.src=communityUrl+'/silent-auth?origin='+encodeURIComponent(origin);iframe.style.display='none';document.body.appendChild(iframe);var timer=setTimeout(function(){cleanup();callback(null)},IFRAME_TIMEOUT);function cleanup(){clearTimeout(timer);window.removeEventListener('message',handler);if(document.body.contains(iframe)){document.body.removeChild(iframe)}}
-function handler(event){var expectedOrigin=communityUrl.replace(/\/$/,'');if(event.origin!==expectedOrigin)return;cleanup();if(event.data&&event.data.code){fetch(apiUrl+'/auth/cross-domain/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:event.data.code}),}).then(function(res){return res.json()}).then(function(data){if(data&&data.access_token){setToken(data.access_token);setCookie();callback(data.access_token)}else{callback(null)}}).catch(function(){callback(null)})}else{callback(null)}}
-window.addEventListener('message',handler)}
-window.MtCommunityAuth={TOKEN_KEY:TOKEN_KEY,COOKIE_NAME:COOKIE_NAME,IFRAME_TIMEOUT:IFRAME_TIMEOUT,setCookie:setCookie,hasCookie:hasCookie,getToken:getToken,setToken:setToken,removeToken:removeToken,doSilentAuth:doSilentAuth};try{document.dispatchEvent(new Event('mt-community-auth:ready'))}catch(e){}}())
