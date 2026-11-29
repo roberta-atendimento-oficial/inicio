@@ -1,0 +1,1 @@
+window.addEventListener('DOMContentLoaded',function(){var swiper=new Swiper(".swiper-slide-produtos",{slidesPerView:1.3,spaceBetween:10,pagination:{el:".swiper-pagination",clickable:!0,},navigation:{nextEl:".next",prevEl:".prev",},breakpoints:{1024:{slidesPerView:4,spaceBetween:15,},},})})
