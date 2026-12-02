@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){const titles=Array.from(document.getElementsByTagName('title'));const allowedNames=['LinkedIn','Youtube','Facebook','Instagram'];titles.slice(1).forEach((title,index)=>{if(!allowedNames.some(name=>title.textContent.includes(name))){title.parentNode.removeChild(title)}})})
