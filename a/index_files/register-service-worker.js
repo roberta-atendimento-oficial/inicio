@@ -1,0 +1,5 @@
+async function registerServiceWorker(){if(location.origin&&!location.origin.includes('meutudo.com.br')){console.error('Invalid origin','register-service-worker.js',location.origin)
+return}
+if('serviceWorker' in navigator){try{const registration=await navigator.serviceWorker.register("/blog/sw.js");if(registration.waiting){registration.waiting.postMessage({type:'SKIP_WAITING'})}
+registration.addEventListener('updatefound',()=>{const newWorker=registration.installing;newWorker.addEventListener('statechange',()=>{if(newWorker.state==='installed'&&navigator.serviceWorker.controller){newWorker.postMessage({type:'SKIP_WAITING'})}})});console.log('Service Worker registrado com sucesso:',registration)}catch(error){console.error('Erro ao registrar o Service Worker:',error)}}else{console.error('Service Worker não é suportado neste navegador.')}}
+window.addEventListener('load',function(){if(window.__mtSwRegister)return;window.__mtSwRegister=!0;registerServiceWorker()})
